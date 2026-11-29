@@ -190,8 +190,8 @@ def aiMove(board):
         bestMove = counterOpeningMove(playerToken, gameBoard)
 
     elif playerTurns[0] == 2:
-        bestMove = counterSecondMove(playerToken, gameBoard, bestMove)
         bestMove = getStretchFinishPosition(playerToken, aiToken, gameBoard, bestMove)
+        bestMove = counterSecondMove(playerToken, gameBoard, bestMove)
 
     # After countering the opening move, perform regular algorithm
     else:
