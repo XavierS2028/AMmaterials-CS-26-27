@@ -5,25 +5,66 @@ class Menu:
     topLevelMenuText = f"""
     What would ye like to order?
 
-          ==== Entrees ====
-    Krabby Patty      -> Options
-    Coral Bits        -> Options
-    Krabby Meal       -> Options
+            ==== Entrees ====
+    [KP] Krabby Patty       -> Options
+    [CB] Coral Bits         -> Options
+    [KM] Krabby Meal        -> Options
 
-    Salty Sea Dog     -> $1.25
-    Footlong          -> $2.00
-    Sailor's Surprise -> 3.00
-    Golden Loaf       -> $2.00
+    [SSD] Salty Sea Dog     -> $1.25
+    [FL]  Footlong          -> $2.00
+    [SSS] Sailor's Surprise -> 3.00
+    [GL]  Golden Loaf       -> $2.00
 
-           ==== SIDES ====
-    Kelp Rings        -> $1.50
+            ==== SIDES ====
+    [KR] Kelp Rings        -> $1.50
 
-          ==== DRINKS ====
-    Seafoam Soda      -> Options
-    Kelp Shake        -> $2.00
+            ==== DRINKS ====
+    [SS] Seafoam Soda      -> Options
+    [KS] Kelp Shake        -> $2.00
 
     >>> """
 
+    topLevelMenuItems = ["KP", "CB", "KM", "SSD", "FL", "SSS" "GL", "KR", "SS", "KS"]
+    topLevelMenuItems += [
+        "Krabby Patty",
+        "Coral Bits",
+        "Krabby Meal",
+        "Salty Sea Dog",
+        "Footlong",
+        "Sailor's Surprise",
+        "Golden Loaf",
+        "Kelp Rings",
+        "Seafoam Soda",
+        "Kelp Shake"
+    ]
+
+    krabbyPattyMenuItems = ["S", "D", "T"]
+    krabbyPattyMenuItems += [
+        "Single Krabby Patty",
+        "Double Krabby Patty",
+        "Triple Krabby Patty"
+    ]
+
+    coralBitsMenuItems = ["S", "M", "L"]
+    coralBitsMenuItems += [
+        "Small Coral Bits",
+        "Medium Coral Bits",
+        "Large Coral Bits"
+    ]
+
+    krabbyMealMenuItems = ["S", "D", "T"]
+    krabbyMealMenuItems += [
+        "Single Krabby Meal",
+        "Double Krabby Meal",
+        "Triple Krabby Meal"
+    ]
+
+    seafoamSodaMenuItems = ["S", "M", "L"]
+    seafoamSodaMenuItems += [
+        "Small Seafoam Soda",
+        "Medium Seafoam Soda",
+        "Large Seafoam Soda"
+    ]
 
     # Item Size Menus
     krabbyPattyMenuText = f"""
@@ -70,7 +111,7 @@ class Menu:
     # A dictionary of menu items and their prices
     menuItems = {
         # All Krabby Patties have option of "Sea Cheese" add 50 cents
-        "Krabby Patty": 1.25,
+        "Single Krabby Patty": 1.25,
         "Double Krabby Patty": 2.00,
         "Triple Krabby Patty": 3.00,
 
@@ -80,7 +121,7 @@ class Menu:
 
         "Kelp Rings": 1.50,  # Option of "Salty Sauce" add 50 cents
 
-        "Krabby Meal": 3.50,
+        "Single Krabby Meal": 3.50,
         "Double Krabby Meal": 3.75,
         "Triple Krabby Meal": 4.00,
 
