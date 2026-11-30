@@ -1,18 +1,7 @@
 # KrustyKrabFinal.py
 
 from Order import Order
-from enum import Enum
-
-# Sentry Class
-class Sentry:
-    def getValidUserResponse(question: str, validInputs: list[str]) -> str:
-        userInput = input(question).strip().title()
-
-        while not userInput in validInputs:
-            print(f"Arg! Ye must be a wee bit confused in yer noggin.\nLet's try that again.")
-            userInput = input(question).title().strip()
-        
-        return userInput
+from Sentry import Sentry
 
 # Order List Class
 class Orders:
@@ -78,7 +67,7 @@ menuItems = {
 
 print("Welcome to the Krusty Krab!", menuString)
 
-userTopLevelChoice = int(Sentry.getValidUserResponse(topLevelQuestion, ["1", "2", "3"]))
+userTopLevelChoice = int(Sentry.getValidUserInput(topLevelQuestion, ["1", "2", "3"]))
 
 # While the user doesn't want to check out
 while not userTopLevelChoice == 3:
