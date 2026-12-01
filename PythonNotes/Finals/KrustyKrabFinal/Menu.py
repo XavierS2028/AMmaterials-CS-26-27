@@ -120,6 +120,7 @@ class Menu:
         "Large Coral Bits": 1.50,
 
         "Kelp Rings": 1.50,  # Option of "Salty Sauce" add 50 cents
+        "Kelp Rings w/ Salty Sauce": 2.00,
 
         "Single Krabby Meal": 3.50,
         "Double Krabby Meal": 3.75,
@@ -129,6 +130,7 @@ class Menu:
         "Footlong": 2.00,
         "Sailor's Surprise": 3.00,
         "Golden Loaf": 2.00,          # Option of "Sauce" add 50 cents
+        "Golden Loaf w/ Sauce": 2.50,
 
         "Kelp Shake": 2.00,
 
