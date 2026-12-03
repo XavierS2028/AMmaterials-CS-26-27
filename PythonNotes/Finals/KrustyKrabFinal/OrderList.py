@@ -1,20 +1,36 @@
 # OrderList.py
 
 from Order import Order
+from Sentry import Sentry
 
 class OrderList:
     def __init__(self):
         self.orders = list[Order]
 
-    def appendOrder(self, newOrder: Order):
-        pass
+    def appendOrder(self):
+        newOrder = Order(True)
+        self.orders.append(newOrder)
+
 
     def editOrder(self, orderID: int):
         pass
 
     # Order ID is an index starting at 1
     def removeOrder(self, orderID: int):
-        if orderID <= len(self.orders):
-            self.orders.pop(orderID - 1)
-        else:
-            print("Error: OrderID is out of range of orders")
+        for orderID in range(len(self.orders)):
+            print(f"{orderID + 1}")
+            self.orders[orderID].printOrder()
+
+        orderID = int(Sentry.getValidUserInput("What order would you like to remove? ", list(range(1, len(self.orders) + 1)))) - 1
+
+        self.orders.pop(orderID)
+
+
+    # Getters
+    def getSubtotal(self) -> float:
+        subtotal = 0
+
+        for order in self.orders:
+            subtotal += order.getSubtotal
+
+        return subtotal

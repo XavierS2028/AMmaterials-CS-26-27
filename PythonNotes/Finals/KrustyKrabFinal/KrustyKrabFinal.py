@@ -1,27 +1,9 @@
 # KrustyKrabFinal.py
 
 from Order import Order
+from OrderList import OrderList
+from Menu import Menu
 from Sentry import Sentry
-
-# Order List Class
-class Orders:
-    def __init__(self):
-        self.orders = list[Order]
-
-    def addNewOrder(self):
-        order = Order()
-
-        doneWithOrder = Sentry.getValidUserResponse("Do ye desire to add something to yer order?\n> ", ["Y", "N"])
-
-        while not doneWithOrder == "Y":
-            newItemName = Sentry.getValidUserResponse(menuString)
-
-        self.orders.append(order)
-
-        
-    def editOrder(orderNumber: int):
-        return
-
     
 
 # What is asked at the beginning of the main loop each time
@@ -52,30 +34,26 @@ Kelp Rings ............... $1.50   |    SeafoamSoda
 
 ''' GLOBAL VARIABLES '''
 userTopLevelChoice = -1
-orders = Orders()
-
-menuItems = {
-    "Krabby Patty": 1.25,
-    "Double Krabby Patty": 1.50,
-    "Triple Krabby Patty": 3.00,
-    "Small Coral Bits": 1.00,
-    "Medium Coral Bits": 1.25,
-    "Large Coral Bits": 1.50,
-     
-}
+orders = OrderList()
 ''' END GLOBAL VARIABLES '''
 
-print("Welcome to the Krusty Krab!", menuString)
+print("Welcome to the Krusty Krab!")
 
 userTopLevelChoice = int(Sentry.getValidUserInput(topLevelQuestion, ["1", "2", "3"]))
 
 # While the user doesn't want to check out
 while not userTopLevelChoice == 3:
+    orders.printOrders()
+
     # Add New Order
     if userTopLevelChoice == 1:
-        orders.addNewOrder()
+        orders.appendOrder()
 
     # Edit Existing Order
     else:
         break
 
+# Checkout Time
+subtotal = orders.getSubtotal()
+taxAmount = round(subtotal * 0.07, 2)
+total = subtotal + taxAmount

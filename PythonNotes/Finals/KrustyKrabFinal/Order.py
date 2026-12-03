@@ -4,7 +4,10 @@ from Sentry import Sentry
 from Menu import Menu
 
 class Order:
-    def __init__(self):
+    def addItem(self):
+        pass
+
+    def __init__(self, fillOrder=False):
         # All of the items in this order
         # Formatted as <itemName>, <price>
         self.items = list[str]
@@ -16,6 +19,15 @@ class Order:
         # Does this order get a discount?
         # If so, make sure to apply a 10% discount on checkout
         self.hasDiscount = False
+
+        if fillOrder:
+            isDone = Sentry.getValidUserInput("Are you done with your order? ", ["Y", "N", "Yes", "No"])
+
+            while not(isDone == "Y" or isDone == "Yes"):
+                self.addItem()
+                isDone = Sentry.getValidUserInput("Are you done with your order? ", ["Y", "N", "Yes", "No"])
+
+
 
     def addItem(self):
         userInput = Sentry.getValidUserInput(Menu.topLevelMenuText, Menu.topLevelMenuItems)
@@ -99,12 +111,43 @@ class Order:
                 self.subtotal += Menu.menuItems["Kelp Rings"]
 
         if userInput == "SS" or userInput == "Seafoam Soda":
-            # userInput = Sentry.getValidUserInput(Menu.seafoamSodaMenuText)
-            pass
+            userInput= Sentry.getValidUserInput(Menu.seafoamSodaMenuText, Menu.seafoamSodaMenuItems)
+
+            if userInput == Menu.seafoamSodaMenuItems[0] or userInput == Menu.seafoamSodaMenuItems[3]:
+                self.items.append(Menu.seafoamSodaMenuItems[3])
+                self.subtotal += Menu.menuItems[Menu.seafoamSodaMenuItems[3]]
+
+            elif userInput == Menu.seafoamSodaMenuItems[1] or userInput == Menu.seafoamSodaMenuItems[4]:
+                self.items.append(Menu.seafoamSodaMenuItems[4])
+                self.subtotal += Menu.menuItems[Menu.seafoamSodaMenuItems[4]]
+            else:
+                self.items.append(Menu.seafoamSodaMenuItems[5])
+                self.subtotal += Menu.menuItems[Menu.seafoamSodaMenuItems[5]]
+            
         if userInput == "KS" or userInput == "Kelp Shake":
-            pass
+            self.items.append("Kelp Shake")
+            self.subtotal += Menu.menuItems["Kelp Shake"]
+
         else:
-            pass
+            print(f"Error: Unhandled menu item '{userInput}'")
+
+    # Prints the order
+    def printOrder(self):
+        print("Items:")
+        for item in self.items:
+            print(f"\t{item}")
+        print()
 
     def removeItem(self):
-        pass
+        self.printOrder()
+
+        userInput = Sentry.getValidUserInput("What item do you want to remove? ", self.items)
+
+        self.items.remove(userInput)
+        self.subtotal -= Menu.menuItems[userInput]
+
+    def getItems(self) -> list[str]:
+        return self.items
+    
+    def getSubtotal(self) -> float:
+        return self.subtotal
