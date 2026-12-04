@@ -26,6 +26,16 @@ class OrderList:
         self.orders.pop(orderID)
 
 
+    def printOrders(self):
+        subtotal = 0
+
+        for order in range(len(self.orders)):
+            print(f"Order{order + 1}")
+            self.orders[order].printOrder()
+            subtotal += self.orders[order].getSubtotal()
+
+        print(f"\nTax Amount: {subtotal * 0.07:.2f}")
+
     # Getters
     def getSubtotal(self) -> float:
         subtotal = 0
