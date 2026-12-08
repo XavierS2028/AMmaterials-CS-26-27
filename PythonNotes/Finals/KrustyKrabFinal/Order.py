@@ -18,15 +18,15 @@ class Order:
 
         # Does this order get a discount?
         # If so, make sure to apply a 10% discount on checkout
-        self.hasDiscount = False
+        self.discount = False
 
         if fillOrder:
-            isDone = Sentry.getValidUserInput("Are you done with your order? (Yes / No)", ["Y", "N", "Yes", "No"])
+            isDone = "No"
 
             while not(isDone == "Y" or isDone == "Yes"):
                 self.addItem()
                 self.printOrder()
-                isDone = Sentry.getValidUserInput("Are you done with your order? ", ["Y", "N", "Yes", "No"])
+                isDone = Sentry.getValidUserInput("Are you done with this order? (Yes / No) ", ["Y", "N", "Yes", "No"])
 
     def hasDiscount(self):
         hasSandwich = False
@@ -47,7 +47,7 @@ class Order:
         if not len([item for item in self.items if "Seafoam Soda" in item]) == 0:
             hasSoda = True
 
-        return (hasSandwich and hasCoralBits) and hasSoda        
+        return ((hasSandwich and hasCoralBits) and hasSoda)        
 
     def addItem(self):
         userInput = Sentry.getValidUserInput(Menu.topLevelMenuText, Menu.topLevelMenuItems)
@@ -66,6 +66,12 @@ class Order:
             else:
                 self.items.append(Menu.krabbyPattyMenuItems[5])
                 self.subtotal += Menu.menuItems[Menu.krabbyPattyMenuItems[5]]
+
+            wantsCheese = Sentry.getValidUserInput(Menu.seaCheeseMenuText, ["Yes", "No", "Y", "N"])
+
+            if wantsCheese == "Yes" or wantsCheese == "Y":
+                self.items.append("w/ Sea Cheese")
+                self.subtotal += Menu.menuItems["w/ Sea Cheese"]
 
         elif userInput == "Cb" or userInput == "Coral Bits":
             userInput = Sentry.getValidUserInput(Menu.coralBitsMenuText, Menu.coralBitsMenuItems)
@@ -104,7 +110,7 @@ class Order:
             self.items.append("Footlong")
             self.subtotal += Menu.menuItems["Footlong"]
 
-        elif userInput == "Sss" or userInput == "Sailor's Surprise":
+        elif userInput == "Ssp" or userInput == "Sailor's Surprise":
             self.items.append("Sailor's Surprise")
             self.subtotal += Menu.menuItems["Sailor's Surprise"]
             
@@ -152,22 +158,36 @@ class Order:
             print(f"Error: Unhandled menu item '{userInput}'")
 
     # Prints the order
-    def printOrder(self):
-        print("Items:")
+    def printOrder(self): 
         for item in self.items:
-            print(f"\t{item}")
+            print(f"    [{Menu.longToShort[item]}] {item}")
 
-        if self.hasDiscount() == True:
-            print("Discount Applied")
-        print()
+        discountedTotal = self.subtotal
+
+        if bool(self.hasDiscount()) == True:
+            print("    Discount Applied")
+            discountedTotal *= 0.9
+
+        print(f"    Subtotal: ${discountedTotal:.2f}")
+
 
     def removeItem(self):
         self.printOrder()
 
+        validInputs = self.items.copy()
+
+        for item in self.items:
+            validInputs.append(Menu.longToShort[item])
+
         userInput = Sentry.getValidUserInput("What item do you want to remove? ", self.items)
 
-        self.items.remove(userInput)
-        self.subtotal -= Menu.menuItems[userInput]
+        if userInput in self.items:
+            self.items.remove(userInput)
+            self.subtotal -= Menu.menuItems[userInput]
+        else:
+            self.items.remove(Menu.shortToLong[userInput])
+            self.subtotal -= Menu.menuItems[Menu.shortToLong[userInput]]
+
 
     def getItems(self) -> list[str]:
         return self.items

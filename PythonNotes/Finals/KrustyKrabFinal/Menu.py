@@ -1,5 +1,7 @@
 # Menu.py
 
+from bidict import bidict
+
 class Menu:
     # Top Level Menu Text
     topLevelMenuText = f"""
@@ -7,15 +9,15 @@ class Menu:
 
             ==== Entrees ====
     [KP] Krabby Patty       -> Options
-    [CB] Coral Bits         -> Options
     [KM] Krabby Meal        -> Options
 
     [SSD] Salty Sea Dog     -> $1.25
     [FL]  Footlong          -> $2.00
-    [SSS] Sailor's Surprise -> 3.00
+    [SSP] Sailor's Surprise -> 3.00
     [GL]  Golden Loaf       -> $2.00
 
             ==== SIDES ====
+    [CB] Coral Bits         -> Options
     [KR] Kelp Rings        -> $1.50
 
             ==== DRINKS ====
@@ -24,7 +26,34 @@ class Menu:
 
     >>> """
 
-    topLevelMenuItems = ["Kp", "Cb", "Km", "Ssd", "Fl", "Sss" "Gl", "Kr", "Ss", "Ks"]
+    nameDict = {
+        "SKP": "Single Krabby Patty",
+        "DKP": "Double Krabby Patty",
+        "TKP": "Triple Krabby Patty",
+        "WSC": "w/ Sea Cheese",
+        "SKM": "Small Krabby Meal",
+        "MKM": "Medium Krabby Meal",
+        "LKM": "Large Krabby Meal",
+        "SSD": "Salty Sea Dog",
+        "FL":  "Footlong",
+        "SSP": "Sailor's Surprise",
+        "GL":  "Golden Loaf",
+        "GLS": "Golden Loaf w/ Sauce",
+        "SCB": "Small Coral Bits",
+        "MCB": "Medium Coral Bits",
+        "LCB": "Large Coral Bits",
+        "KR":  "Kelp Rings",
+        "KRS": "Kelp Rings w/ Salty Sauce",
+        "SSS": "Small Seafoam Soda",
+        "MSS": "Medium Seafoam Soda",
+        "LSS": "Large Seafoam Soda",
+        "KS":  "Kelp Shake"
+    }
+
+    shortToLong = bidict(nameDict)
+    longToShort = shortToLong.inverse
+
+    topLevelMenuItems = ["Kp", "Cb", "Km", "Ssd", "Fl", "Ssp" "Gl", "Kr", "Ss", "Ks"]
     topLevelMenuItems += [
         "Krabby Patty",
         "Coral Bits",
@@ -97,7 +126,7 @@ class Menu:
 
     # Sauces and Toppings Menus
     seaCheeseMenuText = f"""
-    Would ye like to add some sea cheese? ($0.50) (Y/N)
+    Would ye like to add some sea cheese? ($0.50) (Yes / No)
     >>> """
 
     saltySauceMenuText = f"""
@@ -114,6 +143,8 @@ class Menu:
         "Single Krabby Patty": 1.25,
         "Double Krabby Patty": 2.00,
         "Triple Krabby Patty": 3.00,
+
+        "w/ Sea Cheese": 0.50,
 
         "Small Coral Bits": 1.00,
         "Medium Coral Bits": 1.25,

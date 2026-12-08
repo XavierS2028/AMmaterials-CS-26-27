@@ -27,10 +27,7 @@ class OrderList:
 
 
     def printOrders(self):
-        if len(self.orders) == 0:
-            print("No Orders Yet\n")
-            
-        else:
+        if not len(self.orders) == 0:
             subtotal = 0
 
             for order in range(len(self.orders)):
@@ -38,13 +35,14 @@ class OrderList:
                 self.orders[order].printOrder()
                 subtotal += self.orders[order].getSubtotal()
 
-            print(f"\nTax Amount: {subtotal * 0.07:.2f}")
+            print(f"\nTax Amount: ${subtotal * 0.07:.2f}")
+            print(f"Final Amount: ${subtotal * 1.07:.2f}")
 
     # Getters
     def getSubtotal(self) -> float:
         subtotal = 0
 
         for order in self.orders:
-            subtotal += order.getSubtotal
+            subtotal += order.getSubtotal()
 
         return subtotal

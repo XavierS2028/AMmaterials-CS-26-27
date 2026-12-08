@@ -38,6 +38,7 @@ orders = OrderList()
 ''' END GLOBAL VARIABLES '''
 
 print("Welcome to the Krusty Krab!")
+print(menuString)
 
 userTopLevelChoice = int(Sentry.getValidUserInput(topLevelQuestion, ["1", "2", "3"]))
 
@@ -51,30 +52,35 @@ while not userTopLevelChoice == 3:
 
     # Edit Existing Order
     else:
-        validInputs = [str(i) for i in range(len(orders.orders))]
-        orderIDToModify = Sentry.getValidUserInput("Which order do you want to modify? ", validInputs)
+        validInputs = [str(i + 1) for i in range(len(orders.orders))]
+        orderIDToModify = int(Sentry.getValidUserInput("Which order do you want to modify? ", validInputs))
 
-        orders.orders[orderIDToModify].printOrder()
+        orders.orders[orderIDToModify - 1].printOrder()
 
         actionQuestion = """How would you like to modify this order?
     [A] Add Item
     [R] Remove Item
+    [D] Delete Order
     [N] Nevermind
-> """
-        actionResponses = ["A", "R", "N", "Add Item", "Remove Item", "Nevermind"]
+>>> """
+        actionResponses = ["A", "R", "D", "N", "Add Item", "Remove Item", "Delete Order", "Nevermind"]
         userAction = Sentry.getValidUserInput(actionQuestion, actionResponses)
 
         # Add Item
-        if userAction == actionResponses[0] or userAction == actionResponses[3]:
-            orders.orders[orderIDToModify].addItem()
+        if userAction == actionResponses[0] or userAction == actionResponses[4]:
+            orders.orders[orderIDToModify - 1].addItem()
         # Remove Item
-        if userAction == actionResponses[1] or userAction == actionResponses[4]:
-            orders.orders[orderIDToModify].removeItem()
+        elif userAction == actionResponses[1] or userAction == actionResponses[5]:
+            orders.orders[orderIDToModify - 1].removeItem()
+        # Delete Order
+        elif userAction == actionResponses[2] or userAction == actionResponses[6]:
+            orders.orders.pop(orderIDToModify - 1)
         # Nevermind
-        if userAction == actionResponses[2] or userAction == actionResponses[5]:
+        elif userAction == actionResponses[3] or userAction == actionResponses[7]:
             pass
 
+    userTopLevelChoice = int(Sentry.getValidUserInput(topLevelQuestion, ["1", "2", "3"]))
+    
+
 # Checkout Time
-subtotal = orders.getSubtotal()
-taxAmount = round(subtotal * 0.07, 2)
-total = subtotal + taxAmount
+orders.printOrders()
