@@ -179,7 +179,7 @@ class Order:
         for item in self.items:
             validInputs.append(Menu.longToShort[item])
 
-        userInput = Sentry.getValidUserInput("What item do you want to remove? ", self.items)
+        userInput = Sentry.getValidUserInput("What item do you want to remove? ", validInputs)
 
         if userInput in self.items:
             self.items.remove(userInput)

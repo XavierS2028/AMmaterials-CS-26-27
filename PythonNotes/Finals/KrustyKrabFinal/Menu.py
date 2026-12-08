@@ -27,27 +27,27 @@ class Menu:
     >>> """
 
     nameDict = {
-        "SKP": "Single Krabby Patty",
-        "DKP": "Double Krabby Patty",
-        "TKP": "Triple Krabby Patty",
-        "WSC": "w/ Sea Cheese",
-        "SKM": "Small Krabby Meal",
-        "MKM": "Medium Krabby Meal",
-        "LKM": "Large Krabby Meal",
-        "SSD": "Salty Sea Dog",
-        "FL":  "Footlong",
-        "SSP": "Sailor's Surprise",
-        "GL":  "Golden Loaf",
-        "GLS": "Golden Loaf w/ Sauce",
-        "SCB": "Small Coral Bits",
-        "MCB": "Medium Coral Bits",
-        "LCB": "Large Coral Bits",
-        "KR":  "Kelp Rings",
-        "KRS": "Kelp Rings w/ Salty Sauce",
-        "SSS": "Small Seafoam Soda",
-        "MSS": "Medium Seafoam Soda",
-        "LSS": "Large Seafoam Soda",
-        "KS":  "Kelp Shake"
+        "Skp": "Single Krabby Patty",
+        "Ddp": "Double Krabby Patty",
+        "Tdp": "Triple Krabby Patty",
+        "Wsc": "w/ Sea Cheese",
+        "Skm": "Small Krabby Meal",
+        "Mkm": "Medium Krabby Meal",
+        "Lkm": "Large Krabby Meal",
+        "Ssd": "Salty Sea Dog",
+        "Fl":  "Footlong",
+        "Ssp": "Sailor's Surprise",
+        "Gl":  "Golden Loaf",
+        "Gls": "Golden Loaf w/ Sauce",
+        "Scb": "Small Coral Bits",
+        "Mcb": "Medium Coral Bits",
+        "Lcb": "Large Coral Bits",
+        "Kr":  "Kelp Rings",
+        "Krs": "Kelp Rings w/ Salty Sauce",
+        "Sss": "Small Seafoam Soda",
+        "Mss": "Medium Seafoam Soda",
+        "Lss": "Large Seafoam Soda",
+        "Ks":  "Kelp Shake"
     }
 
     shortToLong = bidict(nameDict)
