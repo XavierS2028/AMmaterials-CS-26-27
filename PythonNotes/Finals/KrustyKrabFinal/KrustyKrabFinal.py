@@ -7,7 +7,7 @@ from Sentry import Sentry
     
 
 # What is asked at the beginning of the main loop each time
-topLevelQuestion = "What do ye want to do now?\n1 - Add Order\n2 - Edit Order\n3 - PAY!\n>"
+topLevelQuestion = "What do ye want to do now?\n1 - Add Order\n2 - Edit Order\n3 - PAY!\n> "
 
 menuString = f"""
 ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ====
@@ -51,7 +51,28 @@ while not userTopLevelChoice == 3:
 
     # Edit Existing Order
     else:
-        break
+        validInputs = [str(i) for i in range(len(orders.orders))]
+        orderIDToModify = Sentry.getValidUserInput("Which order do you want to modify? ", validInputs)
+
+        orders.orders[orderIDToModify].printOrder()
+
+        actionQuestion = """How would you like to modify this order?
+    [A] Add Item
+    [R] Remove Item
+    [N] Nevermind
+> """
+        actionResponses = ["A", "R", "N", "Add Item", "Remove Item", "Nevermind"]
+        userAction = Sentry.getValidUserInput(actionQuestion, actionResponses)
+
+        # Add Item
+        if userAction == actionResponses[0] or userAction == actionResponses[3]:
+            orders.orders[orderIDToModify].addItem()
+        # Remove Item
+        if userAction == actionResponses[1] or userAction == actionResponses[4]:
+            orders.orders[orderIDToModify].removeItem()
+        # Nevermind
+        if userAction == actionResponses[2] or userAction == actionResponses[5]:
+            pass
 
 # Checkout Time
 subtotal = orders.getSubtotal()

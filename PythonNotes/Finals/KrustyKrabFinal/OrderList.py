@@ -5,7 +5,7 @@ from Sentry import Sentry
 
 class OrderList:
     def __init__(self):
-        self.orders = list[Order]
+        self.orders = []
 
     def appendOrder(self):
         newOrder = Order(True)
@@ -27,14 +27,18 @@ class OrderList:
 
 
     def printOrders(self):
-        subtotal = 0
+        if len(self.orders) == 0:
+            print("No Orders Yet\n")
+            
+        else:
+            subtotal = 0
 
-        for order in range(len(self.orders)):
-            print(f"Order{order + 1}")
-            self.orders[order].printOrder()
-            subtotal += self.orders[order].getSubtotal()
+            for order in range(len(self.orders)):
+                print(f"Order{order + 1}")
+                self.orders[order].printOrder()
+                subtotal += self.orders[order].getSubtotal()
 
-        print(f"\nTax Amount: {subtotal * 0.07:.2f}")
+            print(f"\nTax Amount: {subtotal * 0.07:.2f}")
 
     # Getters
     def getSubtotal(self) -> float:

@@ -24,7 +24,7 @@ class Menu:
 
     >>> """
 
-    topLevelMenuItems = ["KP", "CB", "KM", "SSD", "FL", "SSS" "GL", "KR", "SS", "KS"]
+    topLevelMenuItems = ["Kp", "Cb", "Km", "Ssd", "Fl", "Sss" "Gl", "Kr", "Ss", "Ks"]
     topLevelMenuItems += [
         "Krabby Patty",
         "Coral Bits",

@@ -7,6 +7,6 @@ class Sentry:
         
         while not userInput in validResponses:
             print(f"Arg! Ye must be a wee bit confused in yer noggin.\nLet's try that again.")
-            userInput = input(question).title().strip()
+            userInput = input(question).strip().title()
         
         return userInput
