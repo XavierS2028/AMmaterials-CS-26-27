@@ -1,8 +1,6 @@
 # KrustyKrabFinal.py
 
-from Order import Order
 from OrderList import OrderList
-from Menu import Menu
 from Sentry import Sentry
     
 
@@ -40,14 +38,14 @@ orders = OrderList()
 print("Welcome to the Krusty Krab!")
 print(menuString)
 
-userTopLevelChoice = int(Sentry.getValidUserInput(topLevelQuestion, ["1", "2", "3"]))
+userTopLevelChoice = "Add Order"
 
 # While the user doesn't want to check out
-while not userTopLevelChoice == 3:
+while not userTopLevelChoice == "3" or userTopLevelChoice == "Pay":
     orders.printOrders()
 
     # Add New Order
-    if userTopLevelChoice == 1:
+    if userTopLevelChoice == "1" or userTopLevelChoice == "Add Order":
         orders.appendOrder()
 
     # Edit Existing Order
@@ -79,7 +77,7 @@ while not userTopLevelChoice == 3:
         elif userAction == actionResponses[3] or userAction == actionResponses[7]:
             pass
 
-    userTopLevelChoice = int(Sentry.getValidUserInput(topLevelQuestion, ["1", "2", "3"]))
+    userTopLevelChoice = Sentry.getValidUserInput(topLevelQuestion, ["1", "2", "3", "Add Order", "Edit Order", "Pay"]).strip().title()
     
 
 # Checkout Time

@@ -4,9 +4,11 @@ from Sentry import Sentry
 from Menu import Menu
 
 class Order:
+    # I need a forward declaration here because I want the __init__ function at the top of the class
     def addItem(self):
         pass
 
+    # If fillOrder == True, then it immediately wants to add an item until the user is done
     def __init__(self, fillOrder=False):
         # All of the items in this order
         # Formatted as <itemName>, <price>
@@ -28,6 +30,7 @@ class Order:
                 self.printOrder()
                 isDone = Sentry.getValidUserInput("Are you done with this order? (Yes / No) ", ["Y", "N", "Yes", "No"])
 
+    # Checks if the order needs a discount applied
     def hasDiscount(self):
         hasSandwich = False
         hasCoralBits = False
@@ -49,6 +52,7 @@ class Order:
 
         return ((hasSandwich and hasCoralBits) and hasSoda)        
 
+    # Adds a single item to the order
     def addItem(self):
         userInput = Sentry.getValidUserInput(Menu.topLevelMenuText, Menu.topLevelMenuItems)
 
@@ -114,7 +118,7 @@ class Order:
             self.items.append("Sailor's Surprise")
             self.subtotal += Menu.menuItems["Sailor's Surprise"]
             
-        elif userInput == "Gs" or userInput == "Golden Loaf":
+        elif userInput == "Gl" or userInput == "Golden Loaf":
             userInput = Sentry.getValidUserInput(Menu.sauceMenuText, ["Y", "N", "Yes", "No"])
 
             if userInput == "Y" or userInput == "Yes":
@@ -171,6 +175,7 @@ class Order:
         print(f"    Subtotal: ${discountedTotal:.2f}")
 
 
+    # Removes an item from the order
     def removeItem(self):
         self.printOrder()
 
@@ -188,10 +193,11 @@ class Order:
             self.items.remove(Menu.shortToLong[userInput])
             self.subtotal -= Menu.menuItems[Menu.shortToLong[userInput]]
 
-
+    # Returns a list of all of the full names of items in the order
     def getItems(self) -> list[str]:
         return self.items
-    
+
+    # Returns the subtotal of the order with discount applied
     def getSubtotal(self) -> float:
         if self.hasDiscount():
             return round(self.subtotal * 0.9, 2)

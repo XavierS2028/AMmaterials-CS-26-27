@@ -26,14 +26,16 @@ class Menu:
 
     >>> """
 
+    # Dictionary of the item abbreviations to the full names of the items
+    # Gets cloned into the bidirectional dictionaries
     nameDict = {
         "Skp": "Single Krabby Patty",
-        "Ddp": "Double Krabby Patty",
-        "Tdp": "Triple Krabby Patty",
+        "Dkp": "Double Krabby Patty",
+        "Tkp": "Triple Krabby Patty",
         "Wsc": "w/ Sea Cheese",
-        "Skm": "Small Krabby Meal",
-        "Mkm": "Medium Krabby Meal",
-        "Lkm": "Large Krabby Meal",
+        "Skm": "Single Krabby Meal",
+        "Dkm": "Double Krabby Meal",
+        "Tkm": "Triple Krabby Meal",
         "Ssd": "Salty Sea Dog",
         "Fl":  "Footlong",
         "Ssp": "Sailor's Surprise",
@@ -50,8 +52,8 @@ class Menu:
         "Ks":  "Kelp Shake"
     }
 
-    shortToLong = bidict(nameDict)
-    longToShort = shortToLong.inverse
+    shortToLong = bidict(nameDict)     # Goes from the item abbreviations to full item names
+    longToShort = shortToLong.inverse  # Goes from the full item names to item abbreviations
 
     topLevelMenuItems = ["Kp", "Cb", "Km", "Ssd", "Fl", "Ssp" "Gl", "Kr", "Ss", "Ks"]
     topLevelMenuItems += [
