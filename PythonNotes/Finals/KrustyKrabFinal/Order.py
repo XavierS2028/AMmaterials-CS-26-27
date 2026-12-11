@@ -193,10 +193,6 @@ class Order:
             self.items.remove(Menu.shortToLong[userInput])
             self.subtotal -= Menu.menuItems[Menu.shortToLong[userInput]]
 
-    # Returns a list of all of the full names of items in the order
-    def getItems(self) -> list[str]:
-        return self.items
-
     # Returns the subtotal of the order with discount applied
     def getSubtotal(self) -> float:
         if self.hasDiscount():

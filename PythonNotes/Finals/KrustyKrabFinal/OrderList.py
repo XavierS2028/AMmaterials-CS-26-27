@@ -12,17 +12,6 @@ class OrderList:
         newOrder = Order(True)
         self.orders.append(newOrder)
 
-    # Removes an entire order
-    # Order ID is an index starting at 1
-    def removeOrder(self, orderID: int):
-        for orderID in range(len(self.orders)):
-            print(f"{orderID + 1}")
-            self.orders[orderID].printOrder()
-
-        orderID = int(Sentry.getValidUserInput("What order would you like to remove? ", list(range(1, len(self.orders) + 1)))) - 1
-
-        self.orders.pop(orderID)
-
     # Prints out all orders contained within
     def printOrders(self):
         if not len(self.orders) == 0:
