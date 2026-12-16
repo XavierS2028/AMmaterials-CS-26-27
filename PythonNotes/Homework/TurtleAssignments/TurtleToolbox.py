@@ -35,4 +35,22 @@ class TurtleToolbox:
         originalTurtleHeading = turtle.heading()
         originalTurtleColors = turtle.color() # Returns a tuple of pen color and fill color
 
-        sideLength = width * math.sin(180 / numberOfSides)
+        sideLength = abs(width * math.sin(180 / numberOfSides))
+        firstVertexX = math.cos((math.pi / 180) * (270 + 180 / numberOfSides)) * (width / 2)
+        firstVertexY = math.sin((math.pi / 180) * (270 + 180 / numberOfSides)) * (width / 2)
+
+        turtle.teleport(firstVertexX + x, firstVertexY + y)
+        turtle.setheading(180)
+
+        turtle.color(lineColor, fillColor)
+        turtle.begin_fill()
+
+        for i in range(numberOfSides):
+            turtle.forward(sideLength)
+            turtle.right(360 / numberOfSides)
+
+        turtle.end_fill()
+
+        turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
+        turtle.setheading(originalTurtleHeading)
+        turtle.color(originalTurtleColors[0], originalTurtleColors[1])

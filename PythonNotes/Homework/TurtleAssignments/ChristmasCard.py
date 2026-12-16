@@ -1,5 +1,7 @@
 # ChristmasCard.py
 
+import time
+
 import turtle
 import random as r
 from TurtleToolbox import TurtleToolbox as TT
@@ -7,15 +9,30 @@ from TurtleToolbox import TurtleToolbox as TT
 t = turtle.Turtle()
 screen = turtle.Screen()
 
+screen.register_shape("ChristmasPresent.png")
+
+t.speed(0)
+
 # Draw Christmas Tree
 def drawChristmasTree():
-    TT.anyShape(t, 3, 50, "green", "green")
-    t.teleport(t.pos()[0], t.pos()[1] + 25)
-    TT.anyShape(t, 3, 40, "green", "green")
+    TT.drawShapeInscribed(t, 0, -100, 3, 600, "green", "green")
+    TT.drawShapeInscribed(t, 55, -50, 3, 400, "green", "green")
+    TT.drawShapeInscribed(t, 80, 0, 3, 300, "green", "green")
+
+    TT.drawShapeInscribed(t, 150, -55, 64, 2, "red", "red")
+    TT.drawShapeInscribed(t, 180, -65, 64, 2, "red", "red")
+    TT.drawShapeInscribed(t, 180, -85, 64, 2, "red", "red")
+    TT.drawShapeInscribed(t, 165, -120, 64, 2, "red", "red")
+    TT.drawShapeInscribed(t, 200, -160, 64, 2, "red", "red")
+    TT.drawShapeInscribed(t, 150, -200, 64, 2, "red", "red")
+
 
 # Draw Present
 def drawPresent():
-    pass
+    t.shape("present")
+    t.shapesize(.5, .5)
+    t.teleport(-300, -200)
+    t.stamp()
 
 # Draw Star
 def drawStar():
@@ -36,5 +53,10 @@ def drawText():
 # Draw Falling Snow (Loop)
 
 drawChristmasTree()
+drawPresent()
+drawStar()
+drawSnowman()
+drawStampedImages()
+drawText()
 
 screen.mainloop()
