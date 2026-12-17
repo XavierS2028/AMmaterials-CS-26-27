@@ -1,62 +1,102 @@
 # ChristmasCard.py
 
-import time
-
 import turtle
 import random as r
+import math
 from TurtleToolbox import TurtleToolbox as TT
 
 t = turtle.Turtle()
 screen = turtle.Screen()
 
-screen.register_shape("ChristmasPresent.png")
+screen.register_shape("ChristmasPresent.gif")
+screen.register_shape("Star.gif")
+screen.register_shape("Sled.gif")
+screen.register_shape("Moon.gif")
+screen.register_shape("Stocking.gif")
 
 t.speed(0)
 
 # Draw Christmas Tree
 def drawChristmasTree():
-    TT.drawShapeInscribed(t, 0, -100, 3, 600, "green", "green")
-    TT.drawShapeInscribed(t, 55, -50, 3, 400, "green", "green")
-    TT.drawShapeInscribed(t, 80, 0, 3, 300, "green", "green")
+    TT.drawShapeInscribed(t, 0, -100, 3, 600, "SpringGreen", "SpringGreen")
+    TT.drawShapeInscribed(t, 55, -50, 3, 400, "SpringGreen", "SpringGreen")
+    TT.drawShapeInscribed(t, 80, 0, 3, 300, "SpringGreen", "SpringGreen")
 
-    TT.drawShapeInscribed(t, 150, -55, 64, 2, "red", "red")
-    TT.drawShapeInscribed(t, 180, -65, 64, 2, "red", "red")
-    TT.drawShapeInscribed(t, 180, -85, 64, 2, "red", "red")
-    TT.drawShapeInscribed(t, 165, -120, 64, 2, "red", "red")
-    TT.drawShapeInscribed(t, 200, -160, 64, 2, "red", "red")
-    TT.drawShapeInscribed(t, 150, -200, 64, 2, "red", "red")
+    TT.drawCircle(t, 150, -55, 15, "red")
+    TT.drawCircle(t, 180, -65, 15, "red")
+    TT.drawCircle(t, 180, -85, 15, "red")
+    TT.drawCircle(t, 165, -120, 15, "red")
+    TT.drawCircle(t, 200, -160, 15, "red")
+    TT.drawCircle(t, 150, -200, 15, "red")
 
 
 # Draw Present
 def drawPresent():
-    t.shape("present")
-    t.shapesize(.5, .5)
-    t.teleport(-300, -200)
-    t.stamp()
+    TT.drawImage(t, -300, -200, "ChristmasPresent.gif")
 
 # Draw Star
 def drawStar():
-    pass
+    TT.drawImage(t, 165, 0, "Star.gif")
 
 # Draw Snowman
 def drawSnowman():
-    pass
+    TT.drawLine(t, 0, -150, -75, -110, 5, "SaddleBrown")
+    TT.drawLine(t, 0, -150,  75, -110, 5, "SaddleBrown")
+
+    TT.drawCircle(t, 0, -200, 100, "white")
+    TT.drawCircle(t, 0, -150, 75, "white")
+    TT.drawCircle(t, 0, -100, 50, "white")
+
+    TT.drawCircle(t, 10, -100, 10, "black")
+    TT.drawCircle(t, -10, -100, 10, "black")
+    TT.drawCircle(t, 0, -110, 10, "orange")
+
+    TT.drawCircle(t, 0, -150, 10, "black")
+    TT.drawCircle(t, 0, -170, 10, "black")
+    TT.drawCircle(t, 0, -190, 10, "black")
+
 
 # Draw Three Other Items
 def drawStampedImages():
-    pass
+    TT.drawImage(t, -200, -100, "Sled.gif")
+    TT.drawImage(t, -250, 250, "Moon.gif")
+    TT.drawImage(t, 250, 250, "Stocking.gif")
 
 # Draw Text
 def drawText():
-    pass
+    turtle.color("white")
+    TT.drawText(t, "Merry Christmas", 32, 0, 100, "center")
 
-# Draw Falling Snow (Loop)
 
+screen.bgcolor("DeepSkyBlue3")
+
+drawStampedImages()
 drawChristmasTree()
 drawPresent()
 drawStar()
 drawSnowman()
-drawStampedImages()
 drawText()
 
-screen.mainloop()
+snowflakes = []
+
+for i in range(20):
+    flake = turtle.Turtle()
+    flake.shape("turtle")
+    flake.color("snow")
+
+    size = r.randint(1, 2)
+    flake.shapesize(size, size)
+    flake.teleport(r.randint(-512, 512), r.randint(-512, 512))
+
+    snowflakes.append(flake)
+
+while(True):
+    for flake in snowflakes:
+        x, y = flake.pos()
+        flake.teleport(x, y - 5)
+
+        if y < -screen.window_height() / 2:
+            flake.color("snow")
+
+            flake.teleport(r.randint(math.floor(-screen.window_width() / 2), math.floor(screen.window_width() / 2)),
+                           screen.window_height() / 2 + 50)

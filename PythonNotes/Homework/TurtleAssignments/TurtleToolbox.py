@@ -54,3 +54,64 @@ class TurtleToolbox:
         turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
         turtle.setheading(originalTurtleHeading)
         turtle.color(originalTurtleColors[0], originalTurtleColors[1])
+
+    @staticmethod
+    def drawCircle(turtle: turtle.Turtle, x: float, y: float, diameter: float, color: str):
+            originalTurtlePos = turtle.pos()
+            originalPenSize = turtle.pensize()
+            originalTurtleColors = turtle.color() # Returns a tuple of pen color and fill color
+
+            turtle.color(color, color)
+            turtle.pensize(diameter)
+            turtle.teleport(x, y)
+            turtle.forward(1)
+
+            turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
+            turtle.pensize(originalPenSize)
+            turtle.color(originalTurtleColors[0], originalTurtleColors[1])
+
+    # Image string must be a registered shape
+    # Register a shape with screen.register_shape()
+    @staticmethod
+    def drawImage(turtle: turtle.Turtle, x: float, y: float, image: str):
+        originalTurtleShape = turtle.shape()
+        originalTurtlePos = turtle.pos()
+
+        turtle.teleport(x, y)
+        turtle.shape(image)
+        turtle.stamp()
+
+        turtle.shape(originalTurtleShape)
+        turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
+
+    @staticmethod
+    def drawLine(turtle: turtle.Turtle, 
+                 startX: float, 
+                 startY: float, 
+                 endX: float, 
+                 endY: float, 
+                 width: float = 1.0, 
+                 color: str = "black"):
+        originalTurtlePos = turtle.pos()
+        originalTurtleHeading = turtle.heading()
+        originalTurtleColors = turtle.color()
+
+        turtle.teleport(startX, startY)
+        turtle.pensize(width)
+        turtle.color(color)
+        turtle.goto(endX, endY)
+
+        turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
+        turtle.setheading(originalTurtleHeading)
+        turtle.color(originalTurtleColors[0], originalTurtleColors[1])
+
+    @staticmethod
+    def drawText(turtle: turtle.Turtle, text: str, fontSize: float, x: float, y: float, align: str = "left"):
+        originalTurtlePos = turtle.pos()
+        originalTurtleHeading = turtle.heading()
+
+        turtle.teleport(x, y)
+        turtle.write(text, align=align, font=("Arial", fontSize, "normal"))
+
+        turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
+        turtle.setheading(originalTurtleHeading)
