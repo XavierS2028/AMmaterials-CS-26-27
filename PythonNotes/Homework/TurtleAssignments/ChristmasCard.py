@@ -20,9 +20,13 @@ t.speed(0)
 
 # Draw Christmas Tree
 def drawChristmasTree():
+    TT.drawLine(t, 160, -175, 160, -250, 24, "SaddleBrown")
+
     TT.drawShapeInscribed(t, 160, -175, 3, 180, "SpringGreen", "SpringGreen")
     TT.drawShapeInscribed(t, 160, -125, 3, 120, "SpringGreen", "SpringGreen")
     TT.drawShapeInscribed(t, 160, -75, 3, 90, "SpringGreen", "SpringGreen")
+
+    TT.drawStar(t, 160, -30, 5, 50, 25, "yellow", "yellow")
 
     TT.drawCircle(t, 150, -55, 15, "red")
     TT.drawCircle(t, 180, -65, 15, "red")
@@ -39,10 +43,6 @@ def drawPresent():
     TT.drawShapeInscribed(t, -300, -200, 4, 100, "red", "red")
     TT.drawLine(t, -300, -165, -300, -235, 8, "yellow")
     TT.drawLine(t, -335, -200, -265, -200, 8, "yellow")
-
-# Draw Star
-def drawStar():
-    TT.drawImage(t, 165, 0, "Star.gif")
 
 # Draw Snowman
 def drawSnowman():
@@ -63,26 +63,31 @@ def drawSnowman():
 
 
 # Draw Three Other Items
-def drawStampedImages():
+def drawOtherItems():
+    TT.drawCircle(t, -250, 250, 100, "LightGoldenrod1")
+    TT.drawCircle(t, -225, 250, 100, screenColor)
+
+    TT.drawShapeInscribed(t, -100, 100, 4, 200, "red", "red")
+    TT.drawShapeInscribed(t, -100, 200, 3, 200, "brown4", "brown4")
+
+    TT.drawLine(t, 250, 225, 250, 275, 32, "red")
+    TT.drawLine(t, 250, 225, 225, 200, 32, "red")
+    TT.drawCircle(t, 250, 275, 40, "white")
+
+    # TT.drawImage(t, 250, 250, "Stocking.gif")
     TT.drawImage(t, -200, -100, "Sled.gif")
-    TT.drawImage(t, -250, 250, "Moon.gif")
-    TT.drawImage(t, 250, 250, "Stocking.gif")
 
 # Draw Text
 def drawText():
     turtle.color("white")
     TT.drawText(t, "Merry Christmas", 32, 0, 100, "center")
-    TT.__findPointOnCircle(90, 80)
 
 
 screen.bgcolor(screenColor)
 
-TT.drawStar(t, 0, 0, 5, 50, 30, "orange", "orange")
-
-drawStampedImages()
+drawOtherItems()
 drawChristmasTree()
 drawPresent()
-drawStar()
 drawSnowman()
 drawText()
 
