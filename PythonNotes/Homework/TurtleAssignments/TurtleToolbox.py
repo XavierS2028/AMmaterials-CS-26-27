@@ -34,6 +34,7 @@ class TurtleToolbox:
         originalTurtlePos = turtle.pos()
         originalTurtleHeading = turtle.heading()
         originalTurtleColors = turtle.color() # Returns a tuple of pen color and fill color
+        originalPenSize = turtle.pensize()
 
         sideLength = abs(width * math.sin(math.radians(180 / numberOfSides)))
         firstVertexX = math.cos(math.radians(270 + 180 / numberOfSides)) * (width / 2)
@@ -42,6 +43,7 @@ class TurtleToolbox:
         turtle.teleport(firstVertexX + x, firstVertexY + y)
         turtle.setheading(180)
 
+        turtle.pensize(1)
         turtle.color(lineColor, fillColor)
         turtle.begin_fill()
 
@@ -54,6 +56,50 @@ class TurtleToolbox:
         turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
         turtle.setheading(originalTurtleHeading)
         turtle.color(originalTurtleColors[0], originalTurtleColors[1])
+        turtle.pensize(originalPenSize)
+
+
+    def __findPointOnCircle(angle: float, diameter: float) -> tuple[float, float]:
+        x = math.cos(math.radians(angle)) * (diameter / 2)
+        y = math.sin(math.radians(angle)) * (diameter / 2)
+
+        return (x, y)
+
+    @staticmethod
+    def drawStar(turtle: turtle.Turtle, x: float, y: float, numberOfPoints: int, outerWidth: float, innerWidth: float, lineColor: str = "black", fillColor: str = "black"):
+        originalTurtlePos = turtle.pos()
+        originalTurtleHeading = turtle.heading()
+        originalTurtleColors = turtle.color() # Returns a tuple of pen color and fill color
+        originalPenSize = turtle.pensize()
+
+        turtle.pensize(1)
+        turtle.color(lineColor, fillColor)
+        turtle.begin_fill()
+
+        currentAngle = 90
+        pointToPointAngle = 180 / numberOfPoints
+        turtle.teleport(x, y + (outerWidth / 2))
+
+        isInnerCircle = True
+        
+        for i in range(numberOfPoints * 2):
+            currentAngle -= pointToPointAngle
+
+            if isInnerCircle:
+                nextPoint = TurtleToolbox.__findPointOnCircle(currentAngle, innerWidth)
+                turtle.goto(nextPoint[0] + x, nextPoint[1] + y)
+            else:
+                nextPoint = TurtleToolbox.__findPointOnCircle(currentAngle, outerWidth)
+                turtle.goto(nextPoint[0] + x, nextPoint[1] + y)
+
+            isInnerCircle = not isInnerCircle
+
+        turtle.end_fill()
+
+        turtle.teleport(originalTurtlePos[0], originalTurtlePos[1])
+        turtle.setheading(originalTurtleHeading)
+        turtle.color(originalTurtleColors[0], originalTurtleColors[1])
+        turtle.pensize(originalPenSize)
 
     @staticmethod
     def drawCircle(turtle: turtle.Turtle, x: float, y: float, diameter: float, color: str):

@@ -8,6 +8,8 @@ from TurtleToolbox import TurtleToolbox as TT
 t = turtle.Turtle()
 screen = turtle.Screen()
 
+screenColor = "DeepSkyBlue3"
+
 screen.register_shape("ChristmasPresent.gif")
 screen.register_shape("Star.gif")
 screen.register_shape("Sled.gif")
@@ -32,8 +34,11 @@ def drawChristmasTree():
 
 # Draw Present
 def drawPresent():
-    TT.drawImage(t, -300, -200, "ChristmasPresent.gif")
-    TT.drawLine(t, 0, 0, 100, 0, 8, "yellow")
+    # TT.drawImage(t, -300, -200, "ChristmasPresent.gif")
+    TT.drawCircle(t, -300, -165, 24, "yellow")
+    TT.drawShapeInscribed(t, -300, -200, 4, 100, "red", "red")
+    TT.drawLine(t, -300, -165, -300, -235, 8, "yellow")
+    TT.drawLine(t, -335, -200, -265, -200, 8, "yellow")
 
 # Draw Star
 def drawStar():
@@ -67,9 +72,12 @@ def drawStampedImages():
 def drawText():
     turtle.color("white")
     TT.drawText(t, "Merry Christmas", 32, 0, 100, "center")
+    TT.__findPointOnCircle(90, 80)
 
 
-screen.bgcolor("DeepSkyBlue3")
+screen.bgcolor(screenColor)
+
+TT.drawStar(t, 0, 0, 5, 50, 30, "orange", "orange")
 
 drawStampedImages()
 drawChristmasTree()
