@@ -18,9 +18,9 @@ t.speed(0)
 
 # Draw Christmas Tree
 def drawChristmasTree():
-    TT.drawShapeInscribed(t, 0, -100, 3, 600, "SpringGreen", "SpringGreen")
-    TT.drawShapeInscribed(t, 55, -50, 3, 400, "SpringGreen", "SpringGreen")
-    TT.drawShapeInscribed(t, 80, 0, 3, 300, "SpringGreen", "SpringGreen")
+    TT.drawShapeInscribed(t, 160, -175, 3, 180, "SpringGreen", "SpringGreen")
+    TT.drawShapeInscribed(t, 160, -125, 3, 120, "SpringGreen", "SpringGreen")
+    TT.drawShapeInscribed(t, 160, -75, 3, 90, "SpringGreen", "SpringGreen")
 
     TT.drawCircle(t, 150, -55, 15, "red")
     TT.drawCircle(t, 180, -65, 15, "red")
@@ -33,6 +33,7 @@ def drawChristmasTree():
 # Draw Present
 def drawPresent():
     TT.drawImage(t, -300, -200, "ChristmasPresent.gif")
+    TT.drawLine(t, 0, 0, 100, 0, 8, "yellow")
 
 # Draw Star
 def drawStar():
